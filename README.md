@@ -1,5 +1,8 @@
 # LabControl
 
+**Integrantes:** Irvin Márquez · Antonio Mauricio Dominguez Torres
+**Materia:** Desarrollo de aplicaciones para Internet Avanzado III — M. en C. Rogelio Reyes Reyes
+
 Aplicación web para administrar el **inventario** de los laboratorios universitarios y controlar el **préstamo** de laptops, proyectores, cables, herramientas y otros recursos.
 
 Proyecto integrador — *Desarrollo de aplicaciones para Internet Avanzado III* — Universidad Bancaria de México.
