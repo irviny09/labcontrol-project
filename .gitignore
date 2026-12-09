@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (contienen credenciales)
+.env
+.env.local
+
+# Builds
+dist/
+coverage/
+
+# Sistema / editores
+*.log
+.DS_Store
+Thumbs.db
+tests/e2e/capturas/

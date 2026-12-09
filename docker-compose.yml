@@ -1,0 +1,24 @@
+# Base de datos MySQL 8.0 para LabControl (T1.02)
+# Levantar:  docker compose up -d
+# Detener:   docker compose down        (los datos se conservan en el volumen)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: labcontrol-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: labcontrol_root
+      MYSQL_DATABASE: labcontrol
+      TZ: America/Mexico_City
+    ports:
+      - "3307:3306"   # puerto 3307 en el host para no chocar con otro MySQL local
+    volumes:
+      - labcontrol_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-plabcontrol_root"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  labcontrol_data:
