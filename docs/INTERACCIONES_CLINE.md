@@ -104,3 +104,18 @@ Las capturas de pantalla correspondientes están en `docs/evidencias/`. El histo
 **Incidencias:**
 - Se alcanzó el límite diario del modelo gratuito de Cline (*Daily free model limit reached*, saldo de créditos $0.00). El equipo cambió el proveedor de Cline a Google Gemini.
 - Después de T1.01 también se agotó la cuota disponible, y el equipo decidió completar el desarrollo con Claude siguiendo el plan aprobado.
+
+---
+
+## Capturas de evidencia
+Las capturas de cada fase están en [`docs/evidencias/cline/`](evidencias/cline/README.md), con un índice que indica qué muestra cada una.
+
+## Errores de la IA detectados por el equipo
+| Fase | Error de Cline | Corrección del equipo |
+|---|---|---|
+| 1 | Intentó ejecutar comandos de Linux (`find`, `head`) en Windows | Se rechazó el comando y se le indicó que el entorno es PowerShell |
+| 1 | Insertó la palabra en chino "不明确" en la descripción formal del problema | Se reemplazó por "indefinición" en `ANALISIS_PROBLEMA.md` |
+| 2 | Determinó que el Docente no podía solicitar préstamos | Decisión del equipo: el Docente sí puede, con autorización automática (DG-05) |
+| 2 | Incluyó un actor "Auditor interno (futuro)" fuera del alcance | Se eliminó; sus funciones las cubre el Administrador |
+| 4 | Asumió MySQL instalado y propuso TypeScript | Se usó Docker para MySQL y JavaScript |
+| 5 | Generó un plan de 47 tareas, con el frontend separado de la integración | Se consolidó en 29 tareas y cada pantalla se conecta a la API en su propia tarea |

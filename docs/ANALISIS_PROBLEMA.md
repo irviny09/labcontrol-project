@@ -25,7 +25,7 @@ El sistema **LabControl** debe centralizar el inventario y el ciclo de vida del 
 ## 2. Descripción formal del problema
 
 **Enunciado:**  
-En la universidad no existe una plataforma de información unificada que permita registrar, consultar y administrar el inventario de recursos de laboratorio y sus préstamos. La gestión actual, basada en soportes en papel y procesos informales, no garantiza la integridad de los datos ni la trazabilidad de los activos, lo que provoca falta de disponibilidad real de equipos, pérdida de recursos,不明确 de responsabilidades y dificultad para la toma de decisiones de adquisición y mantenimiento.
+En la universidad no existe una plataforma de información unificada que permita registrar, consultar y administrar el inventario de recursos de laboratorio y sus préstamos. La gestión actual, basada en soportes en papel y procesos informales, no garantiza la integridad de los datos ni la trazabilidad de los activos, lo que provoca falta de disponibilidad real de equipos, pérdida de recursos, indefinición de responsabilidades y dificultad para la toma de decisiones de adquisición y mantenimiento.
 
 **Partes interesadas principales:**  
 - Alumnos (solicitantes de préstamo)  
