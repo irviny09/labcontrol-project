@@ -1,0 +1,150 @@
+// LabControl — Modelo de datos (Prisma + MySQL 8)
+// Tarea T2.01
+
+// engineType "client": Prisma sin motor nativo, usando el adaptador de MySQL/MariaDB (ver src/config/prisma.js)
+generator client {
+  provider        = "prisma-client-js"
+  engineType      = "client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// Roles del sistema (ver docs/matriz_actores.md)
+enum Rol {
+  ALUMNO
+  DOCENTE
+  ENCARGADO
+  ADMINISTRADOR
+}
+
+/// Estados operativos de un recurso (RB-04, RB-06, RB-09)
+enum EstadoRecurso {
+  DISPONIBLE
+  PRESTADO
+  DANADO
+  MANTENIMIENTO
+  BAJA
+}
+
+/// Ciclo de vida de una solicitud / préstamo.
+/// "VENCIDO" no se guarda: se calcula comparando la fecha actual
+/// con la fecha estimada de devolución (RB-10).
+enum EstadoPrestamo {
+  PENDIENTE
+  AUTORIZADO
+  RECHAZADO
+  CANCELADO
+  ENTREGADO
+  DEVUELTO
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String   @db.VarChar(120)
+  email     String   @unique @db.VarChar(150)
+  password  String   @db.VarChar(255)
+  rol       Rol      @default(ALUMNO)
+  matricula String?  @db.VarChar(30)
+  activo    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  /// Relación Docente-Alumno (resuelve el conflicto CF-04)
+  docenteId Int?
+  docente   Usuario?  @relation("DocenteAlumnos", fields: [docenteId], references: [id])
+  alumnos   Usuario[] @relation("DocenteAlumnos")
+
+  solicitudes  Prestamo[]  @relation("Solicitante")
+  autorizados  Prestamo[]  @relation("Autorizador")
+  entregas     Prestamo[]  @relation("EncargadoEntrega")
+  recepciones  Prestamo[]  @relation("EncargadoRecepcion")
+  auditorias   Auditoria[]
+
+  @@map("usuarios")
+}
+
+model Categoria {
+  id          Int       @id @default(autoincrement())
+  nombre      String    @unique @db.VarChar(80)
+  descripcion String?   @db.VarChar(255)
+  recursos    Recurso[]
+
+  @@map("categorias")
+}
+
+model Recurso {
+  id          Int           @id @default(autoincrement())
+  codigo      String        @unique @db.VarChar(40) // número de inventario
+  nombre      String        @db.VarChar(120)
+  descripcion String?       @db.VarChar(255)
+  numeroSerie String?       @db.VarChar(80)
+  ubicacion   String        @db.VarChar(120)
+  notas       String?       @db.VarChar(255)
+  estado      EstadoRecurso @default(DISPONIBLE)
+  categoriaId Int
+  categoria   Categoria     @relation(fields: [categoriaId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  prestamos PrestamoRecurso[]
+
+  @@index([estado])
+  @@map("recursos")
+}
+
+model Prestamo {
+  id                      Int            @id @default(autoincrement())
+  estado                  EstadoPrestamo @default(PENDIENTE)
+  motivo                  String?        @db.VarChar(255)
+  fechaSolicitud          DateTime       @default(now())
+  fechaDevolucionEstimada DateTime
+  fechaAutorizacion       DateTime?
+  fechaEntrega            DateTime?
+  fechaDevolucion         DateTime?
+  motivoRechazo           String?        @db.VarChar(255)
+  notaEntrega             String?        @db.VarChar(255)
+  notaCondicion           String?        @db.VarChar(255)
+
+  solicitanteId        Int
+  solicitante          Usuario  @relation("Solicitante", fields: [solicitanteId], references: [id])
+  autorizadorId        Int?
+  autorizador          Usuario? @relation("Autorizador", fields: [autorizadorId], references: [id])
+  encargadoEntregaId   Int?
+  encargadoEntrega     Usuario? @relation("EncargadoEntrega", fields: [encargadoEntregaId], references: [id])
+  encargadoRecepcionId Int?
+  encargadoRecepcion   Usuario? @relation("EncargadoRecepcion", fields: [encargadoRecepcionId], references: [id])
+
+  recursos PrestamoRecurso[]
+
+  @@index([estado])
+  @@map("prestamos")
+}
+
+/// Un préstamo puede incluir uno o varios recursos
+model PrestamoRecurso {
+  prestamoId Int
+  recursoId  Int
+  prestamo   Prestamo @relation(fields: [prestamoId], references: [id], onDelete: Cascade)
+  recurso    Recurso  @relation(fields: [recursoId], references: [id])
+
+  @@id([prestamoId, recursoId])
+  @@map("prestamo_recursos")
+}
+
+/// Log de auditoría de acciones críticas (T6.02)
+model Auditoria {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+  accion    String   @db.VarChar(60)
+  entidad   String   @db.VarChar(40)
+  entidadId Int?
+  detalle   String?  @db.Text
+  fecha     DateTime @default(now())
+
+  @@index([fecha])
+  @@map("auditoria")
+}
