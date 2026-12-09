@@ -1,0 +1,39 @@
+Resultados de pruebas automatizadas (Jest + Supertest)
+Fecha: 9/12/2026, 10:36:50 a.m.
+
+
+Autenticación (T3.01)
+  ✓ registro público crea un ALUMNO con contraseña cifrada (81 ms)
+  ✓ registro con email duplicado responde 409 y con campos faltantes 400 (5 ms)
+  ✓ login correcto devuelve un JWT con el rol; incorrecto responde 401 (149 ms)
+  ✓ rutas protegidas: sin token 401, token inválido 401 (4 ms)
+
+Usuarios — solo Administrador (T3.02)
+  ✓ otros roles reciben 403 (8 ms)
+  ✓ el administrador lista, edita y desactiva usuarios (191 ms)
+
+Inventario (T4.01)
+  ✓ solo el Administrador crea recursos (3 ms)
+  ✓ filtros por categoría, estado y ubicación (7 ms)
+  ✓ CF-07: el Encargado solo edita ubicación y notas (22 ms)
+
+Reglas de negocio de préstamos
+  ✓ RB-02: la solicitud del alumno queda PENDIENTE hasta que el docente autorice (34 ms)
+  ✓ RB-07: la fecha estimada de devolución no puede ser pasada (3 ms)
+  ✓ DG-03: un alumno no puede ver ni cancelar la solicitud de otro (24 ms)
+  ✓ CF-01: el Administrador y un docente no asignado no pueden autorizar (12 ms)
+  ✓ el docente asignado autoriza la solicitud (21 ms)
+  ✓ RB-08: un recurso no puede tener dos préstamos activos (14 ms)
+  ✓ RB-05: solo el Encargado entrega; el recurso pasa a PRESTADO (28 ms)
+  ✓ RB-01 / RB-04: no se puede solicitar un recurso PRESTADO, DAÑADO o en MANTENIMIENTO (24 ms)
+  ✓ RB-06: recepción con daño deja el recurso bloqueado; el Encargado no lo puede reactivar (43 ms)
+  ✓ RB-09: solo el Administrador da de baja un recurso (17 ms)
+  ✓ DG-05: la solicitud de un Docente se autoriza automáticamente (13 ms)
+  ✓ RB-10 y RB-03: un préstamo con fecha pasada se identifica como VENCIDO y bloquea nuevas solicitudes (126 ms)
+  ✓ el docente rechaza una solicitud con motivo (47 ms)
+
+Auditoría y dashboard (T6.02)
+  ✓ el log registra las acciones críticas y solo lo consulta el Administrador (8 ms)
+  ✓ el dashboard devuelve indicadores distintos por rol (15 ms)
+
+Total: 24 aprobadas, 0 fallidas, 24 pruebas

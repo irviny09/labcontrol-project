@@ -1,0 +1,515 @@
+newman
+
+LabControl - Autenticación y permisos
+
+❏ 0. Inicio de sesión (usuarios del seed)
+↳ Login Administrador
+  POST http://localhost:3000/api/auth/login [200 OK, 628B, 97ms]
+  ✓  Login Administrador correcto
+
+↳ Login Encargado
+  POST http://localhost:3000/api/auth/login [200 OK, 630B, 77ms]
+  ✓  Login Encargado correcto
+
+↳ Login Docente 1
+  POST http://localhost:3000/api/auth/login [200 OK, 610B, 79ms]
+  ✓  Login Docente 1 correcto
+
+↳ Login Docente 2
+  POST http://localhost:3000/api/auth/login [200 OK, 608B, 77ms]
+  ✓  Login Docente 2 correcto
+
+↳ Login Alumno 1 (docente 1)
+  POST http://localhost:3000/api/auth/login [200 OK, 598B, 75ms]
+  ✓  Login Alumno 1 (docente 1) correcto
+
+↳ Login Alumno 2 (docente 2)
+  POST http://localhost:3000/api/auth/login [200 OK, 603B, 76ms]
+  ✓  Login Alumno 2 (docente 2) correcto
+
+❏ 1. Registro
+↳ Registro de alumno exitoso (201)
+  POST http://localhost:3000/api/auth/register [201 Created, 468B, 100ms]
+  ✓  Responde 201
+  ✓  Se crea con rol ALUMNO y sin password en la respuesta
+
+↳ Registro con email duplicado (409)
+  POST http://localhost:3000/api/auth/register [409 Conflict, 295B, 4ms]
+  ✓  Responde 409
+
+↳ Registro con campos faltantes (400)
+  POST http://localhost:3000/api/auth/register [400 Bad Request, 343B, 4ms]
+  ✓  Responde 400
+
+↳ Registro con email inválido (400)
+  POST http://localhost:3000/api/auth/register [400 Bad Request, 306B, 2ms]
+  ✓  Responde 400
+
+❏ 2. Login y JWT
+↳ Login correcto devuelve token con rol
+  POST http://localhost:3000/api/auth/login [200 OK, 598B, 86ms]
+  ✓  Responde 200
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  ✓  El JWT contiene el rol
+
+↳ Login con contraseña incorrecta (401)
+  POST http://localhost:3000/api/auth/login [401 Unauthorized, 295B, 83ms]
+  ✓  Responde 401
+
+↳ Perfil del usuario autenticado (/auth/me)
+  GET http://localhost:3000/api/auth/me [200 OK, 431B, 7ms]
+  ✓  Responde 200
+  ✓  Devuelve al alumno
+
+❏ 3. Rutas protegidas
+↳ Sin token (401)
+  GET http://localhost:3000/api/recursos [401 Unauthorized, 293B, 2ms]
+  ✓  Responde 401
+
+↳ Token inválido (401)
+  GET http://localhost:3000/api/recursos [401 Unauthorized, 297B, 2ms]
+  ✓  Responde 401
+
+↳ Alumno intenta listar usuarios (403)
+  GET http://localhost:3000/api/usuarios [403 Forbidden, 310B, 4ms]
+  ✓  Responde 403
+
+↳ Docente intenta listar usuarios (403)
+  GET http://localhost:3000/api/usuarios [403 Forbidden, 310B, 4ms]
+  ✓  Responde 403
+
+↳ Encargado intenta ver auditoría (403)
+  GET http://localhost:3000/api/auditoria [403 Forbidden, 310B, 5ms]
+  ✓  Responde 403
+
+❏ 4. CRUD de usuarios (Administrador) — T3.02
+↳ Listar usuarios
+  GET http://localhost:3000/api/usuarios [200 OK, 1.4kB, 6ms]
+  ✓  Responde 200
+  ✓  Es una lista
+
+↳ Crear docente
+  POST http://localhost:3000/api/usuarios [201 Created, 411B, 91ms]
+  ✓  Responde 201
+
+↳ Editar usuario
+  PUT http://localhost:3000/api/usuarios/29 [200 OK, 414B, 12ms]
+  ✓  Responde 200
+  ✓  Nombre actualizado
+
+↳ Desactivar usuario (baja lógica)
+  PATCH http://localhost:3000/api/usuarios/29/activo [200 OK, 415B, 11ms]
+  ✓  Responde 200
+  ✓  Queda inactivo
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                22 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                22 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                28 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1262ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.99kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 2ms, max: 100ms, s.d.: 39ms] │
+└────────────────────────────────────────────────────────────────┘
+newman
+
+LabControl - Inventario
+
+❏ 0. Inicio de sesión (usuarios del seed)
+↳ Login Administrador
+  POST http://localhost:3000/api/auth/login [200 OK, 628B, 109ms]
+  ✓  Login Administrador correcto
+
+↳ Login Encargado
+  POST http://localhost:3000/api/auth/login [200 OK, 630B, 91ms]
+  ✓  Login Encargado correcto
+
+↳ Login Docente 1
+  POST http://localhost:3000/api/auth/login [200 OK, 610B, 85ms]
+  ✓  Login Docente 1 correcto
+
+↳ Login Docente 2
+  POST http://localhost:3000/api/auth/login [200 OK, 608B, 83ms]
+  ✓  Login Docente 2 correcto
+
+↳ Login Alumno 1 (docente 1)
+  POST http://localhost:3000/api/auth/login [200 OK, 598B, 87ms]
+  ✓  Login Alumno 1 (docente 1) correcto
+
+↳ Login Alumno 2 (docente 2)
+  POST http://localhost:3000/api/auth/login [200 OK, 603B, 81ms]
+  ✓  Login Alumno 2 (docente 2) correcto
+
+❏ 1. Consultas y filtros
+↳ Listar categorías
+  GET http://localhost:3000/api/categorias [200 OK, 768B, 5ms]
+  ✓  Responde 200
+
+↳ Listar recursos
+  GET http://localhost:3000/api/recursos [200 OK, 3.32kB, 5ms]
+  ✓  Responde 200
+
+↳ Filtrar por categoría
+  GET http://localhost:3000/api/recursos?categoriaId=3 [200 OK, 858B, 6ms]
+  ✓  Responde 200
+  ✓  Todos son de la categoría
+
+↳ Filtrar por estado DISPONIBLE
+  GET http://localhost:3000/api/recursos?estado=DISPONIBLE [200 OK, 3.01kB, 5ms]
+  ✓  Responde 200
+  ✓  Todos disponibles
+
+↳ Filtrar por ubicación
+  GET http://localhost:3000/api/recursos?ubicacion=Laboratorio [200 OK, 2.1kB, 5ms]
+  ✓  Responde 200
+  ✓  Coincide la ubicación
+
+↳ Solo disponibles para préstamo
+  GET http://localhost:3000/api/recursos?disponibles=true [200 OK, 3.01kB, 6ms]
+  ✓  Responde 200
+
+↳ Estado inválido (400)
+  GET http://localhost:3000/api/recursos?estado=ROTO [400 Bad Request, 346B, 4ms]
+  ✓  Responde 400
+
+❏ 2. Alta y edición
+↳ Administrador crea recurso (201)
+  POST http://localhost:3000/api/recursos [201 Created, 580B, 9ms]
+  ✓  Responde 201
+  ✓  Nace DISPONIBLE
+
+↳ Código duplicado (409)
+  POST http://localhost:3000/api/recursos [409 Conflict, 603B, 9ms]
+  ✓  Responde 409
+
+↳ Encargado NO puede crear recursos (403)
+  POST http://localhost:3000/api/recursos [403 Forbidden, 310B, 4ms]
+  ✓  Responde 403
+
+↳ Encargado edita ubicación y notas (200)
+  PUT http://localhost:3000/api/recursos/29 [200 OK, 596B, 12ms]
+  ✓  Responde 200
+
+↳ Encargado NO edita el nombre (403, CF-07)
+  PUT http://localhost:3000/api/recursos/29 [403 Forbidden, 312B, 7ms]
+  ✓  Responde 403
+
+↳ Administrador edita el nombre (200)
+  PUT http://localhost:3000/api/recursos/29 [200 OK, 596B, 9ms]
+  ✓  Responde 200
+
+❏ 3. Cambios de estado (RB-06, RB-09)
+↳ Encargado marca como DAÑADO (200)
+  PATCH http://localhost:3000/api/recursos/29/estado [200 OK, 582B, 11ms]
+  ✓  Responde 200
+
+↳ Recurso dañado no aparece como disponible
+  GET http://localhost:3000/api/recursos?disponibles=true [200 OK, 3.01kB, 6ms]
+  ✓  Responde 200
+  ✓  No está en la lista
+
+↳ Encargado NO puede reactivar a DISPONIBLE (403)
+  PATCH http://localhost:3000/api/recursos/29/estado [403 Forbidden, 343B, 6ms]
+  ✓  Responde 403
+
+↳ Encargado NO puede dar de baja (403)
+  PATCH http://localhost:3000/api/recursos/29/estado [403 Forbidden, 343B, 7ms]
+  ✓  Responde 403
+
+↳ Nadie asigna PRESTADO manualmente (400)
+  PATCH http://localhost:3000/api/recursos/29/estado [400 Bad Request, 328B, 7ms]
+  ✓  Responde 400
+
+↳ Administrador da de baja (200)
+  PATCH http://localhost:3000/api/recursos/29/estado [200 OK, 580B, 14ms]
+  ✓  Responde 200
+
+↳ Administrador reactiva a DISPONIBLE (200)
+  PATCH http://localhost:3000/api/recursos/29/estado [200 OK, 586B, 11ms]
+  ✓  Responde 200
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                26 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                26 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                31 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1072ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 19.29kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 26ms [min: 4ms, max: 109ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘
+newman
+
+LabControl - Préstamos
+
+❏ 0. Inicio de sesión (usuarios del seed)
+↳ Login Administrador
+  POST http://localhost:3000/api/auth/login [200 OK, 628B, 99ms]
+  ✓  Login Administrador correcto
+
+↳ Login Encargado
+  POST http://localhost:3000/api/auth/login [200 OK, 630B, 78ms]
+  ✓  Login Encargado correcto
+
+↳ Login Docente 1
+  POST http://localhost:3000/api/auth/login [200 OK, 610B, 77ms]
+  ✓  Login Docente 1 correcto
+
+↳ Login Docente 2
+  POST http://localhost:3000/api/auth/login [200 OK, 608B, 75ms]
+  ✓  Login Docente 2 correcto
+
+↳ Login Alumno 1 (docente 1)
+  POST http://localhost:3000/api/auth/login [200 OK, 598B, 79ms]
+  ✓  Login Alumno 1 (docente 1) correcto
+
+↳ Login Alumno 2 (docente 2)
+  POST http://localhost:3000/api/auth/login [200 OK, 603B, 75ms]
+  ✓  Login Alumno 2 (docente 2) correcto
+
+❏ 1. Preparación
+↳ Obtener recursos disponibles
+  GET http://localhost:3000/api/recursos?disponibles=true [200 OK, 3.35kB, 7ms]
+  ✓  Responde 200
+  ✓  Hay al menos 1 recursos disponibles
+
+❏ 2. Solicitud del alumno (RB-02, RB-07)
+↳ Alumno solicita préstamo → PENDIENTE (201)
+  POST http://localhost:3000/api/prestamos [201 Created, 1.2kB, 16ms]
+  ✓  Responde 201
+  ✓  Queda PENDIENTE (RB-02)
+
+↳ Sin recursos (400)
+  POST http://localhost:3000/api/prestamos [400 Bad Request, 320B, 4ms]
+  ✓  Responde 400
+
+↳ Fecha de devolución pasada (400, RB-07)
+  POST http://localhost:3000/api/prestamos [400 Bad Request, 347B, 4ms]
+  ✓  Responde 400
+
+↳ Encargado no puede solicitar (403)
+  POST http://localhost:3000/api/prestamos [403 Forbidden, 312B, 4ms]
+  ✓  Responde 403
+
+❏ 3. Visibilidad (DG-03)
+↳ El alumno ve su solicitud
+  GET http://localhost:3000/api/prestamos/17 [200 OK, 1.2kB, 8ms]
+  ✓  Responde 200
+
+↳ Otro alumno NO la ve (404)
+  GET http://localhost:3000/api/prestamos/17 [404 Not Found, 291B, 7ms]
+  ✓  Responde 404
+
+↳ Otro alumno NO la puede cancelar (403)
+  PATCH http://localhost:3000/api/prestamos/17/cancelar [403 Forbidden, 312B, 6ms]
+  ✓  Responde 403
+
+↳ Docente consulta solicitudes pendientes de sus alumnos
+  GET http://localhost:3000/api/prestamos?ambito=alumnos&estado=PENDIENTE [200 OK, 1.2kB, 6ms]
+  ✓  Responde 200
+  ✓  Incluye la solicitud
+
+❏ 4. Autorización (RB-02, CF-01)
+↳ Administrador NO autoriza (403, CF-01)
+  PATCH http://localhost:3000/api/prestamos/17/autorizar [403 Forbidden, 304B, 3ms]
+  ✓  Responde 403
+
+↳ Docente que no es del alumno NO autoriza (403)
+  PATCH http://localhost:3000/api/prestamos/17/autorizar [403 Forbidden, 332B, 7ms]
+  ✓  Responde 403
+
+↳ Docente asignado autoriza (200)
+  PATCH http://localhost:3000/api/prestamos/17/autorizar [200 OK, 1.3kB, 19ms]
+  ✓  Responde 200
+  ✓  Queda AUTORIZADO
+
+↳ No se puede autorizar dos veces (409)
+  PATCH http://localhost:3000/api/prestamos/17/autorizar [409 Conflict, 315B, 7ms]
+  ✓  Responde 409
+
+❏ 5. RB-08: un recurso, un préstamo activo
+↳ Otro alumno pide el mismo recurso (409)
+  POST http://localhost:3000/api/prestamos [409 Conflict, 392B, 9ms]
+  ✓  Responde 409
+
+❏ 6. Rechazo y cancelación
+↳ Alumno crea segunda solicitud
+  POST http://localhost:3000/api/prestamos [201 Created, 1.19kB, 17ms]
+  ✓  Responde 201
+
+↳ Docente rechaza con motivo (200)
+  PATCH http://localhost:3000/api/prestamos/18/rechazar [200 OK, 1.31kB, 14ms]
+  ✓  Responde 200
+  ✓  Queda RECHAZADO
+
+↳ Alumno cancela su solicitud autorizada (200)
+  PATCH http://localhost:3000/api/prestamos/17/cancelar [200 OK, 1.3kB, 15ms]
+  ✓  Responde 200
+  ✓  Queda CANCELADO
+
+❏ 7. Docente solicita para sí (DG-05)
+↳ Solicitud del docente se autoriza automáticamente
+  POST http://localhost:3000/api/prestamos [201 Created, 1.32kB, 17ms]
+  ✓  Responde 201
+  ✓  Queda AUTORIZADO
+
+↳ El docente cancela (limpieza)
+  PATCH http://localhost:3000/api/prestamos/19/cancelar [200 OK, 1.31kB, 18ms]
+  ✓  Responde 200
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               25 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               25 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               32 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1045ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 14.92kB (approx)                         │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 26ms [min: 3ms, max: 99ms, s.d.: 30ms] │
+└───────────────────────────────────────────────────────────────┘
+newman
+
+LabControl - Entregas, devoluciones y auditoría
+
+❏ 0. Inicio de sesión (usuarios del seed)
+↳ Login Administrador
+  POST http://localhost:3000/api/auth/login [200 OK, 628B, 105ms]
+  ✓  Login Administrador correcto
+
+↳ Login Encargado
+  POST http://localhost:3000/api/auth/login [200 OK, 630B, 91ms]
+  ✓  Login Encargado correcto
+
+↳ Login Docente 1
+  POST http://localhost:3000/api/auth/login [200 OK, 610B, 80ms]
+  ✓  Login Docente 1 correcto
+
+↳ Login Docente 2
+  POST http://localhost:3000/api/auth/login [200 OK, 608B, 77ms]
+  ✓  Login Docente 2 correcto
+
+↳ Login Alumno 1 (docente 1)
+  POST http://localhost:3000/api/auth/login [200 OK, 598B, 85ms]
+  ✓  Login Alumno 1 (docente 1) correcto
+
+↳ Login Alumno 2 (docente 2)
+  POST http://localhost:3000/api/auth/login [200 OK, 603B, 78ms]
+  ✓  Login Alumno 2 (docente 2) correcto
+
+❏ 1. Preparación: solicitud autorizada
+↳ Obtener recursos disponibles
+  GET http://localhost:3000/api/recursos?disponibles=true [200 OK, 3.35kB, 8ms]
+  ✓  Responde 200
+  ✓  Hay al menos 1 recursos disponibles
+
+↳ Alumno solicita 2 recursos
+  POST http://localhost:3000/api/prestamos [201 Created, 1.49kB, 13ms]
+  ✓  Responde 201
+
+↳ Encargado NO entrega una solicitud sin autorizar (409)
+  PATCH http://localhost:3000/api/prestamos/20/entregar [409 Conflict, 340B, 9ms]
+  ✓  Responde 409
+
+↳ Docente autoriza
+  PATCH http://localhost:3000/api/prestamos/20/autorizar [200 OK, 1.59kB, 24ms]
+  ✓  Responde 200
+
+❏ 2. Entrega (RB-05)
+↳ Administrador NO entrega (403, RB-05)
+  PATCH http://localhost:3000/api/prestamos/20/entregar [403 Forbidden, 306B, 6ms]
+  ✓  Responde 403
+
+↳ Encargado entrega (200)
+  PATCH http://localhost:3000/api/prestamos/20/entregar [200 OK, 1.71kB, 29ms]
+  ✓  Responde 200
+  ✓  Préstamo ENTREGADO y recursos PRESTADOS
+
+↳ Encargado consulta préstamos por recibir
+  GET http://localhost:3000/api/prestamos?estado=ENTREGADO [200 OK, 1.72kB, 9ms]
+  ✓  Responde 200
+  ✓  Incluye el préstamo
+
+↳ Recurso prestado no se puede solicitar (409, RB-01/RB-08)
+  POST http://localhost:3000/api/prestamos [409 Conflict, 396B, 11ms]
+  ✓  Responde 409
+
+❏ 3. Devolución (RB-06)
+↳ Recurso dañado sin nota de condición (400)
+  PATCH http://localhost:3000/api/prestamos/20/devolver [400 Bad Request, 366B, 14ms]
+  ✓  Responde 400
+
+↳ Encargado recibe: uno disponible y otro dañado (200)
+  PATCH http://localhost:3000/api/prestamos/20/devolver [200 OK, 1.87kB, 14ms]
+  ✓  Responde 200
+  ✓  Préstamo DEVUELTO
+
+↳ El recurso dañado queda bloqueado
+  GET http://localhost:3000/api/recursos/7 [200 OK, 952B, 5ms]
+  ✓  Responde 200
+  ✓  Estado DANADO
+
+↳ Solo el Administrador lo restablece (200)
+  PATCH http://localhost:3000/api/recursos/7/estado [200 OK, 563B, 10ms]
+  ✓  Responde 200
+
+❏ 4. Auditoría
+↳ Administrador consulta el log de auditoría
+  GET http://localhost:3000/api/auditoria?entidad=Prestamo [200 OK, 3.92kB, 5ms]
+  ✓  Responde 200
+  ✓  Registra entrega y devolución del préstamo
+
+↳ Dashboard del encargado
+  GET http://localhost:3000/api/dashboard [200 OK, 361B, 6ms]
+  ✓  Responde 200
+  ✓  Tiene indicadores del encargado
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                20 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                20 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                27 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 984ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 17.54kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 33ms [min: 5ms, max: 105ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘
